@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AuditAI | Interactive Demo</title>
+<style>
+:root{color-scheme:dark;--bg:#09131e;--panel:#101f2d;--line:#253748;--ink:#e5edf5;--muted:#a4b7c9;--mint:#65e3ca}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif}header,main{max-width:1150px;margin:auto;padding:22px 26px}header{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line)}header strong{font-size:25px;color:var(--mint)}header span,small,p{color:var(--muted)}h1{font-size:clamp(28px,5vw,48px);margin:8px 0;letter-spacing:-.04em}p{margin:0 0 24px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}button,input,select{color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;font:inherit;padding:9px 13px}button{cursor:pointer}button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:3px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}.card,.panel{padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:13px}.card b{display:block;font-size:29px;color:var(--mint)}.panel{margin:15px 0}h2{margin:0 0 12px;font-size:19px}.bars{display:grid;gap:9px}.bar{display:grid;grid-template-columns:100px 1fr 24px;align-items:center;gap:10px}.track{height:9px;background:#253748;border-radius:8px}.track i{display:block;height:100%;background:var(--mint);border-radius:8px}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:570px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted)}.issue{color:#ffc585}.pass{color:var(--mint)}footer{padding-bottom:20px}a{color:var(--mint)}
+.demo-login{max-width:440px;margin:9vh auto;padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:16px}.demo-login label{display:block;margin:12px 0 5px}.demo-login input{display:block;width:100%;box-sizing:border-box}.demo-login button{margin:14px 6px 0 0}.demo-login code{color:var(--mint)}[hidden]{display:none!important}.account{font-size:13px}.demo-login p{margin-bottom:12px}
+</style>
+<section id="demo-login" class="demo-login" aria-labelledby="login-title">
+<h1 id="login-title">AuditAI Demo</h1>
+<p>Explore the audit workflow using a fictional reviewer account and fictional records. This is a browser-only demonstration, not production authentication.</p>
+<p><strong>Demo email:</strong> <code>reviewer@auditai.example</code><br><strong>Demo password:</strong> <code>AuditAI-Demo-2026</code></p>
+<form id="login-form">
+<label for="demo-email">Demo email</label><input id="demo-email" type="email" autocomplete="off" required aria-describedby="demo-note">
+<label for="demo-password">Demo password</label><input id="demo-password" type="password" autocomplete="off" required>
+<p id="demo-note">Use only the public demo credentials above. Do not enter a real password or personal information.</p>
+<button type="submit">Enter demo workspace</button><button type="button" id="fill-demo">Use demo account</button>
+<p id="login-status" role="status"></p>
+</form></section>
+<div id="demo-workspace" hidden>
+<header><strong>AuditAI</strong><span class="account">Demo Reviewer · Fictional organization <button id="logout">Sign out</button></span></header>
+<main><h1>Audit workspace</h1><p>Explore sample findings across invoices, OCR validation, and account reconciliations. This browser demo uses fictional records and simulates rule checks. It does not process real invoices or run OCR.</p>
+<nav aria-label="Audit modules" id="modules"></nav>
+<div class="tools"><button id="run">Run sample audit</button><span role="status" id="status">Sample audit results loaded</span></div>
+<div id="cards" class="cards"></div><section class="panel"><h2>Findings by module</h2><div id="bars" class="bars"></div></section>
+<section class="panel"><h2 id="heading">Audit records</h2><div class="tools"><input id="search" aria-label="Search records" placeholder="Search ID or finding"><select id="filter" aria-label="Filter by status"><option value="all">All statuses</option><option value="issue">Findings only</option><option value="pass">Passed only</option></select></div><div class="scroll"><table><thead><tr><th>Record</th><th>Module</th><th>Check</th><th>Status</th><th>Observation</th></tr></thead><tbody id="records"></tbody></table></div></section>
+<footer><small>Amounts and identifiers are fictional. <a href="https://github.com/MadyanAlammari/AuditAI-AI-Powered-External-Auditor">Original capstone repository</a></small></footer></main></div>
+<script>
+'use strict';
+const loginPanel=document.getElementById('demo-login'), workspace=document.getElementById('demo-workspace');
+function showSession(active){loginPanel.hidden=active;workspace.hidden=!active;try{sessionStorage.setItem('auditai-demo-session',active?'yes':'no');}catch(e){}}
+try{showSession(sessionStorage.getItem('auditai-demo-session')==='yes');}catch(e){showSession(false);}
+document.getElementById('fill-demo').addEventListener('click',()=>{document.getElementById('demo-email').value='reviewer@auditai.example';document.getElementById('demo-password').value='AuditAI-Demo-2026';});
+document.getElementById('login-form').addEventListener('submit',event=>{event.preventDefault();const email=document.getElementById('demo-email'), password=document.getElementById('demo-password');if(email.value.trim()==='reviewer@auditai.example'&&password.value==='AuditAI-Demo-2026'){password.value='';document.getElementById('login-status').textContent='';showSession(true);}else{document.getElementById('login-status').textContent='Use the public demo credentials shown above.';}});
+document.getElementById('logout').addEventListener('click',()=>{showSession(false);document.getElementById('demo-password').value='';});
+const sample={
+ sales:[{id:'S-101',net:100,vat:15,total:115},{id:'S-102',net:200,vat:20,total:220},{id:'S-102',net:150,vat:22.5,total:170},{id:'S-104',net:300,vat:45,total:345}],
+ purchases:[{id:'P-201',net:80,vat:12,total:92},{id:'P-202',net:150,vat:22.5,total:172.5},{id:'P-204',net:400,vat:60,total:460}],
+ ocr:[{id:'OCR-101',expected:115,captured:115},{id:'OCR-104',expected:345,captured:354}],
+ ar:[{id:'AR-01',expected:180+115-90,captured:205},{id:'AR-02',expected:200+220-120,captured:280}],
+ ap:[{id:'AP-01',expected:900+460-600,captured:760},{id:'AP-02',expected:300+92-140,captured:240}]
+};
+const names={all:'Overview',sales:'Sales',purchases:'Purchases',ocr:'OCR',ar:'Receivables',ap:'Payables'};
+const equal=(a,b)=>Math.abs(a-b)<0.005;
+const format=n=>Number(n).toFixed(2);
+function audit(){
+ const out=[];
+ const add=(module,id,check,ok,observation)=>out.push({module,id,check,status:ok?'pass':'issue',observation});
+ for(const module of ['sales','purchases']){
+  const items=sample[module], seen=new Set();
+  for(const row of items){
+   add(module,row.id,'Duplicate invoice',!seen.has(row.id),seen.has(row.id)?'Identifier occurs again':'First occurrence');
+   seen.add(row.id);
+   add(module,row.id,'VAT validation',equal(row.net*.15,row.vat),format(row.vat)+' reported / '+format(row.net*.15)+' expected');
+   add(module,row.id,'Invoice total',equal(row.net+row.vat,row.total),format(row.total)+' reported / '+format(row.net+row.vat)+' expected');
+  }
+  const sorted=[...seen].map(id=>Number(id.split('-')[1])).sort((a,b)=>a-b);
+  for(let i=1;i<sorted.length;i++) for(let n=sorted[i-1]+1;n<sorted[i];n++){
+   add(module,items[0].id[0]+'-'+n,'Missing sequence',false,'Gap within the sample invoice sequence');
+  }
+ }
+ for(const module of ['ocr','ar','ap']) for(const row of sample[module]){
+  add(module,row.id,module==='ocr'?'Simulated OCR comparison':'Balance reconciliation',equal(row.captured,row.expected),format(row.captured)+' reported / '+format(row.expected)+' expected');
+ }
+ return out;
+}
+const el=id=>document.getElementById(id);
+let module='all', results=audit();
+for(const [id,label] of Object.entries(names)){
+ const btn=document.createElement('button');
+ btn.textContent=label;btn.dataset.module=id;
+ btn.addEventListener('click',()=>{module=id;render();});
+ el('modules').append(btn);
+}
+function render(){
+ document.querySelectorAll('[data-module]').forEach(btn=>btn.setAttribute('aria-pressed',String(module===btn.dataset.module)));
+ const current=results.filter(r=>module==='all'||r.module===module);
+ const findings=current.filter(r=>r.status==='issue').length;
+ el('cards').innerHTML=[['Checks',current.length],['Findings',findings],['Passed',current.length-findings]].map(([label,n])=>'<div class="card"><small>'+label+'</small><b>'+n+'</b></div>').join('');
+ const modules=Object.keys(names).filter(m=>m!=='all');
+ const counts=modules.map(m=>results.filter(r=>r.module===m&&r.status==='issue').length);
+ const max=Math.max(1,...counts);
+ el('bars').innerHTML=modules.map((m,i)=>'<div class="bar"><span>'+names[m]+'</span><span class="track"><i style="width:'+counts[i]/max*100+'%"></i></span><b>'+counts[i]+'</b></div>').join('');
+ const q=el('search').value.trim().toLowerCase(), status=el('filter').value;
+ const filtered=current.filter(r=>(status==='all'||r.status===status)&&[r.id,r.check,r.observation].join(' ').toLowerCase().includes(q));
+ el('heading').textContent=names[module]+' records';
+ const body=el('records');body.replaceChildren();
+ if(!filtered.length){const cell=body.insertRow().insertCell();cell.colSpan=5;cell.textContent='No records match the filters.';}
+ for(const r of filtered){
+  const row=body.insertRow();
+  for(const value of [r.id,names[r.module],r.check,r.status==='pass'?'Passed':'Finding',r.observation]) row.insertCell().textContent=value;
+  row.cells[3].className=r.status;
+ }
+}
+el('search').addEventListener('input',render);el('filter').addEventListener('change',render);
+el('run').addEventListener('click',()=>{results=audit();el('status').textContent='Sample audit complete. '+results.length+' checks evaluated.';render();});
+render();
+</script></html>

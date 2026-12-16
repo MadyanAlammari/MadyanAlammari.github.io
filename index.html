@@ -604,7 +604,7 @@ nav ul a{display:block;white-space:nowrap;border:1px solid transparent;}
     <div class="skill-wrap"><span class="skill">Scikit-learn</span><div class="skill-tooltip">Python ML library used for classification, regression, clustering, and model evaluation.</div></div>
     <div class="skill-wrap"><span class="skill">Machine Learning</span><div class="skill-tooltip">Trained and evaluated supervised/unsupervised models on real-world datasets.</div></div>
     <div class="skill-wrap"><span class="skill">Deep Learning</span><div class="skill-tooltip">Built neural networks for pattern recognition and computer vision tasks.</div></div>
-    <div class="skill-wrap"><span class="skill">Random Forest</span><div class="skill-tooltip">Ensemble model used in student outcome prediction — achieved 85% accuracy.</div></div>
+    <div class="skill-wrap"><span class="skill">Random Forest</span><div class="skill-tooltip">Ensemble classifier used in student outcome prediction with student-disjoint evaluation.</div></div>
     <div class="skill-wrap"><span class="skill">Logistic Regression</span><div class="skill-tooltip">Binary/multi-class classification baseline model with strong interpretability.</div></div>
     <div class="skill-wrap"><span class="skill">SMOTE</span><div class="skill-tooltip">Synthetic Minority Oversampling Technique — handles imbalanced class distributions in ML.</div></div>
     <div class="skill-wrap"><span class="skill">GridSearchCV</span><div class="skill-tooltip">Hyperparameter tuning via exhaustive cross-validated grid search for optimal model config.</div></div>
@@ -631,11 +631,15 @@ nav ul a{display:block;white-space:nowrap;border:1px solid transparent;}
       <div class="project-content">
         <h1>🧾</h1>
         <h3>AuditAI — AI-Powered External Auditor</h3>
-        <p>Senior capstone project at KAU. AI-powered auditing system automating reconciliation, VAT validation, duplicate detection, and OCR invoice matching. Tested on 500+ invoices with 96.6% matching accuracy and 0 VAT errors. Built as a full web application with authentication and live dashboards.</p>
+        <p>Three-person KAU capstone project. I implemented the Python backend, OCR/pdfplumber extraction, reconciliation logic, and tests. The academic evaluation reported 423 matches among 438 invoices (96.6%). Explore the original interface with fictional records and a simulated demo login.</p>
         <div class="tags"><span>Python</span><span>Pandas</span><span>OCR</span><span>OpenCV</span><span>pdfplumber</span><span>Supabase</span><span>Risk Scoring</span></div>
         <a href="https://github.com/MadyanAlammari/AuditAI-AI-Powered-External-Auditor" target="_blank" rel="noopener noreferrer" class="github-link">
           <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
           View on GitHub
+        </a>
+        <a href="https://madyanalammari.github.io/demos/auditai/" target="_blank" rel="noopener noreferrer" class="cert-link" style="margin-top:10px">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Try Demo
         </a>
       </div>
     </div>
@@ -657,7 +661,7 @@ nav ul a{display:block;white-space:nowrap;border:1px solid transparent;}
       <div class="project-content">
         <h1>🎓</h1>
         <h3>Student Outcome Prediction</h3>
-        <p>ML classification system processing 7 datasets with 32K+ student records and 10M+ interaction logs. Applied SMOTE, feature engineering, and trained Random Forest (85%) and Logistic Regression (82%) models. Deployed as a real-time Streamlit prediction app with confidence scoring.</p>
+        <p>Python classification and Streamlit project using OULAD: 7 source tables, 32K+ enrollment records, and 10M+ activity logs. Features are grouped by student, course, and presentation. The corrected evaluation separates students and fits SMOTE within training folds; updated full-dataset metrics are pending validation.</p>
         <div class="tags"><span>Scikit-learn</span><span>Random Forest</span><span>SMOTE</span><span>GridSearchCV</span><span>Streamlit</span><span>Python</span></div>
         <a href="https://github.com/MadyanAlammari/student-outcome-prediction" target="_blank" rel="noopener noreferrer" class="github-link">
           <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -683,7 +687,7 @@ nav ul a{display:block;white-space:nowrap;border:1px solid transparent;}
       <div class="project-content">
         <h1>📚</h1>
         <h3>University Library Database Design</h3>
-        <p>Designed a university library SQL database with 10+ tables, 15+ relationships, ERD modeling, 3NF normalization, and advanced SQL queries using real sample data.</p>
+        <p>Four-person university database project covering 10 entities, ERD modeling, 3NF normalization, and five SQL query examples. Includes the original 40-page report and a runnable SQLite companion with fictional sample records.</p>
         <div class="tags"><span>Oracle SQL</span><span>Database Design</span><span>ER Diagram</span><span>Normalization</span><span>3NF</span></div>
         <a href="https://github.com/MadyanAlammari/Library-Database-Design" target="_blank" rel="noopener noreferrer" class="github-link">
           <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
