@@ -8,7 +8,7 @@
 <section id="demo-login" class="demo-login" aria-labelledby="login-title">
 <h1 id="login-title">AuditAI Demo</h1>
 <p>Explore the audit workflow using a fictional reviewer account and fictional records. This is a browser-only demonstration, not production authentication.</p>
-<p><strong>Demo email:</strong> <code>reviewer@auditai.example</code><br><strong>Demo password:</strong> <code>AuditAI-Demo-2026</code></p>
+<p><strong>Demo email:</strong> <code>demo@auditai.example</code><br><strong>Demo password:</strong> <code>AuditAI-Demo-2026</code></p>
 <form id="login-form">
 <label for="demo-email">Demo email</label><input id="demo-email" type="email" autocomplete="off" required aria-describedby="demo-note">
 <label for="demo-password">Demo password</label><input id="demo-password" type="password" autocomplete="off" required>
@@ -29,8 +29,8 @@
 const loginPanel=document.getElementById('demo-login'), workspace=document.getElementById('demo-workspace');
 function showSession(active){loginPanel.hidden=active;workspace.hidden=!active;try{sessionStorage.setItem('auditai-demo-session',active?'yes':'no');}catch(e){}}
 try{showSession(sessionStorage.getItem('auditai-demo-session')==='yes');}catch(e){showSession(false);}
-document.getElementById('fill-demo').addEventListener('click',()=>{document.getElementById('demo-email').value='reviewer@auditai.example';document.getElementById('demo-password').value='AuditAI-Demo-2026';});
-document.getElementById('login-form').addEventListener('submit',event=>{event.preventDefault();const email=document.getElementById('demo-email'), password=document.getElementById('demo-password');if(email.value.trim()==='reviewer@auditai.example'&&password.value==='AuditAI-Demo-2026'){password.value='';document.getElementById('login-status').textContent='';showSession(true);}else{document.getElementById('login-status').textContent='Use the public demo credentials shown above.';}});
+document.getElementById('fill-demo').addEventListener('click',()=>{document.getElementById('demo-email').value='demo@auditai.example';document.getElementById('demo-password').value='AuditAI-Demo-2026';});
+document.getElementById('login-form').addEventListener('submit',event=>{event.preventDefault();const email=document.getElementById('demo-email'), password=document.getElementById('demo-password');if(email.value.trim()==='demo@auditai.example'&&password.value==='AuditAI-Demo-2026'){password.value='';document.getElementById('login-status').textContent='';showSession(true);}else{document.getElementById('login-status').textContent='Use the public demo credentials shown above.';}});
 document.getElementById('logout').addEventListener('click',()=>{showSession(false);document.getElementById('demo-password').value='';});
 const sample={
  sales:[{id:'S-101',net:100,vat:15,total:115},{id:'S-102',net:200,vat:20,total:220},{id:'S-102',net:150,vat:22.5,total:170},{id:'S-104',net:300,vat:45,total:345}],
