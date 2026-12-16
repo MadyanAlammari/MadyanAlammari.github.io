@@ -405,8 +405,8 @@ html.reveal-ready .reveal:not(.active){opacity:0;transform:translateY(40px);}
 /* Keep effects lightweight on touch devices and when returning from the background. */
 .cursor,.cursor2{left:0;top:0;display:none;}
 @media (hover:hover) and (pointer:fine){
-  body{cursor:none;}
-  .cursor,.cursor2{display:block;}
+  html.custom-cursor body{cursor:none;}
+  html.custom-cursor .cursor,html.custom-cursor .cursor2{display:block;}
 }
 html.page-paused *,html.page-paused *::before,html.page-paused *::after{animation-play-state:paused!important;}
 section[id]{scroll-margin-top:110px;}

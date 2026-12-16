@@ -100,7 +100,8 @@ const cursor = document.querySelector('.cursor');
 const cursor2 = document.querySelector('.cursor2');
 let cursorFrame = 0, cursorX = 0, cursorY = 0;
 document.addEventListener('pointermove', e => {
-  if (!finePointer.matches || document.hidden || e.pointerType === 'touch') return;
+  if (!finePointer.matches || document.hidden || motion.matches || e.pointerType === 'touch') return;
+  html.classList.add('custom-cursor');
   cursorX = e.clientX; cursorY = e.clientY;
   if (cursorFrame) return;
   cursorFrame = requestAnimationFrame(() => {
@@ -172,6 +173,7 @@ function resumeEffects() {
   html.classList.remove('page-paused');
   hideLoader(); resizeCanvas(); updateScroll();
   if (motion.matches) {
+    html.classList.remove('custom-cursor');
     typingEl.textContent = roles[roleIndex];
     reveals.forEach(e => e.classList.add('active'));
   } else {
@@ -183,6 +185,7 @@ document.addEventListener('visibilitychange', () => document.hidden ? stopEffect
 addEventListener('pagehide', stopEffects);
 addEventListener('pageshow', resumeEffects);
 motion.addEventListener('change', resumeEffects);
+finePointer.addEventListener('change', () => html.classList.remove('custom-cursor'));
 addEventListener('resize', () => {
   clearTimeout(resizeTimer);
   if (!document.hidden) resizeTimer = setTimeout(() => {
