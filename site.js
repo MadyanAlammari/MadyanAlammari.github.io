@@ -4,6 +4,7 @@ const html = document.documentElement;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 const compact = matchMedia('(max-width: 900px)');
+const compactNav = matchMedia('(max-width: 1100px)');
 const loader = document.querySelector('.loader');
 const hideLoader = () => loader.classList.add('hide');
 hideLoader();
@@ -64,7 +65,9 @@ const navLinks = document.querySelectorAll('#navLinks a, #mobileMenu a');
 let pendingSection = '', settleTimer = 0;
 function updateActiveSection() {
   // Derive the active item from all sections, not only the observer's latest entries.
-  const probe = document.querySelector('nav').getBoundingClientRect().bottom + 45;
+  const navBottom = document.querySelector('nav').getBoundingClientRect().bottom;
+  html.style.setProperty('--nav-bottom', navBottom + 'px');
+  const probe = navBottom + 45;
   let current = '';
   for (const section of sections) {
     if (section.getBoundingClientRect().top <= probe) current = section.id;
@@ -144,7 +147,7 @@ function resizeCanvas() {
   width = w; height = h;
   const scale = Math.min(devicePixelRatio || 1, compact.matches ? 1 : 1.5);
   canvas.width = Math.round(width * scale); canvas.height = Math.round(height * scale);
-  canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
+  canvas.style.width = '100%'; canvas.style.height = '100%';
   if (ctx) ctx.setTransform(scale, 0, 0, scale, 0, 0);
   particles = Array.from({length: count}, (_, i) => {
     const p = particles[i];
@@ -212,7 +215,7 @@ finePointer.addEventListener('change', () => html.classList.remove('custom-curso
 addEventListener('resize', () => {
   clearTimeout(resizeTimer);
   if (!document.hidden) resizeTimer = setTimeout(() => {
-    resizeCanvas(); updateScroll(); if (!compact.matches) setMenu(false);
+    resizeCanvas(); updateScroll(); if (!compactNav.matches) setMenu(false);
   }, 120);
 }, {passive: true});
 resumeEffects();
