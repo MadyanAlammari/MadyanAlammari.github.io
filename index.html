@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Madyan Alammari | AI & Data Portfolio</title>
 <meta name="description" content="Madyan Alammari — AI & Data Analyst. CS Graduate with 4.9 GPA. Specializing in Machine Learning, Data Analytics, and Intelligent Systems." />
+<link rel="canonical" href="https://madyanalammari.github.io/" />
+<meta name="theme-color" content="#050816" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://madyanalammari.github.io/" />
+<meta property="og:title" content="Madyan Alammari | AI &amp; Data Portfolio" />
+<meta property="og:description" content="Projects in AI, Machine Learning, Data Analytics, and Intelligent Systems Development." />
+<meta property="og:image" content="https://madyanalammari.github.io/images/ma-logo-space.png" />
+<meta property="og:image:width" content="1403" />
+<meta property="og:image:height" content="1121" />
+<meta property="og:image:alt" content="Madyan Alammari MA logo on a dark space background" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://madyanalammari.github.io/images/ma-logo-space.png" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -54,8 +67,8 @@ html.light{
 
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;transition:background .4s,color .4s;}
-canvas{position:fixed;inset:0;z-index:-1;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;transition:background .4s,color .4s;}
+canvas{position:fixed;inset:0;z-index:-1;pointer-events:none;}
 html.light canvas{opacity:.15;}
 html.light body::before{opacity:.015;}
 body::before{content:'';position:fixed;inset:0;background-image:url("https://www.transparenttextures.com/patterns/asfalt-light.png");opacity:.03;pointer-events:none;}
@@ -79,9 +92,10 @@ body::before{content:'';position:fixed;inset:0;background-image:url("https://www
   position:fixed;inset:0;background:#050816;
   display:flex;align-items:center;justify-content:center;flex-direction:column;
   z-index:99999;transition:all 0.8s cubic-bezier(0.77,0,0.175,1);
-  opacity:1;visibility:visible;
+  opacity:1;visibility:visible;animation:loaderFailSafe .2s 3s forwards;
 }
-.loader.hide{opacity:0;visibility:hidden;transform:scale(1.05);}
+@keyframes loaderFailSafe{to{opacity:0;visibility:hidden;pointer-events:none;}}
+.loader.hide{opacity:0;visibility:hidden;transform:scale(1.05);pointer-events:none;}
 .loader-content-inner{display:flex;flex-direction:column;align-items:center;position:relative;}
 .loader-glow{
   position:absolute;width:180px;height:180px;
@@ -371,7 +385,8 @@ footer img{width:65px;height:65px;object-fit:cover;border-radius:50%;border:1px 
 /* ============================================================
    REVEAL ANIMATION
    ============================================================ */
-.reveal{opacity:0;transform:translateY(60px);transition:1s;}
+.reveal{opacity:1;transform:none;transition:opacity .65s ease,transform .65s ease;}
+html.reveal-ready .reveal:not(.active){opacity:0;transform:translateY(40px);}
 .reveal.active{opacity:1;transform:none;}
 
 /* ============================================================
@@ -386,7 +401,32 @@ footer img{width:65px;height:65px;object-fit:cover;border-radius:50%;border:1px 
   .card3d{width:300px;height:380px;}
   nav{padding:12px 20px;}
 }
+
+/* Keep effects lightweight on touch devices and when returning from the background. */
+.cursor,.cursor2{left:0;top:0;display:none;}
+@media (hover:hover) and (pointer:fine){
+  body{cursor:none;}
+  .cursor,.cursor2{display:block;}
+}
+html.page-paused *,html.page-paused *::before,html.page-paused *::after{animation-play-state:paused!important;}
+section[id]{scroll-margin-top:110px;}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:5px;}
+.hero>div{min-width:0;}
+@media(max-width:600px){
+  .card3d{width:min(300px,100%);}
+  .ring-content-wrapper{max-width:100%;}
+  .hero h1{font-size:clamp(2.6rem,11vw,3.4rem);}
+  .section-title{font-size:clamp(2rem,9vw,3rem);overflow-wrap:anywhere;}
+  .card3d,.mobile-menu,nav{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation:none!important;transition:none!important;}
+  html.reveal-ready .reveal:not(.active){opacity:1;transform:none;}
+  .typing-cursor{display:none;}
+}
 </style>
+<noscript><style>.loader{display:none!important;}</style></noscript>
 </head>
 <body>
 
@@ -407,7 +447,7 @@ footer img{width:65px;height:65px;object-fit:cover;border-radius:50%;border:1px 
 <div class="cursor2"></div>
 
 <!-- Back to Top -->
-<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
   <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"></polyline></svg>
 </button>
 
@@ -429,12 +469,12 @@ footer img{width:65px;height:65px;object-fit:cover;border-radius:50%;border:1px 
     <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="nav-controls">
-    <div class="theme-toggle" id="themeToggle" title="Toggle light/dark mode">
+    <div class="theme-toggle" id="themeToggle" role="switch" tabindex="0" aria-label="Toggle light/dark mode" aria-checked="false" title="Toggle light/dark mode">
       <div class="theme-toggle-knob" id="themeKnob">
         <span id="themeIcon">🌙</span>
       </div>
     </div>
-    <div class="hamburger" id="hamburger">
+    <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Toggle navigation" aria-controls="mobileMenu" aria-expanded="false">
       <span></span><span></span><span></span>
     </div>
   </div>
@@ -463,11 +503,11 @@ footer img{width:65px;height:65px;object-fit:cover;border-radius:50%;border:1px 
     <h1>Madyan <br><span>Alammari</span></h1>
     <p>Computer Science graduate passionate about Artificial Intelligence, Data Analytics, Machine Learning, and building intelligent systems that solve real-world business problems through data-driven decisions.</p>
     <div class="btns">
-      <a href="https://github.com/MadyanAlammari" target="_blank" class="btn primary">
+      <a href="https://github.com/MadyanAlammari" target="_blank" rel="noopener noreferrer" class="btn primary">
         <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
         GitHub
       </a>
-      <a href="https://linkedin.com/in/madyan-alammari-73852a170" target="_blank" class="btn btn-linkedin">
+      <a href="https://www.linkedin.com/in/madyan-alammari/" target="_blank" rel="noopener noreferrer" class="btn btn-linkedin">
         <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.48 6S0 4.88 0 3.5 1.12 1 2.48 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.1c.53-1 1.84-2.2 3.8-2.2 4.07 0 4.82 2.68 4.82 6.17V24h-4v-7.1c0-1.7-.03-3.88-2.37-3.88-2.37 0-2.73 1.85-2.73 3.75V24h-4V8z"/></svg>
         LinkedIn
       </a>
@@ -576,7 +616,7 @@ footer img{width:65px;height:65px;object-fit:cover;border-radius:50%;border:1px 
         <h3>AuditAI — AI-Powered External Auditor</h3>
         <p>Senior capstone project at KAU. AI-powered auditing system automating reconciliation, VAT validation, duplicate detection, and OCR invoice matching. Tested on 500+ invoices with 96.6% matching accuracy and 0 VAT errors. Built as a full web application with authentication and live dashboards.</p>
         <div class="tags"><span>Python</span><span>Pandas</span><span>OCR</span><span>OpenCV</span><span>pdfplumber</span><span>Supabase</span><span>Risk Scoring</span></div>
-        <a href="https://github.com/MadyanAlammari/AuditAI-AI-Powered-External-Auditor" target="_blank" class="github-link">
+        <a href="https://github.com/MadyanAlammari/AuditAI-AI-Powered-External-Auditor" target="_blank" rel="noopener noreferrer" class="github-link">
           <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
           View on GitHub
         </a>
@@ -589,7 +629,7 @@ footer img{width:65px;height:65px;object-fit:cover;border-radius:50%;border:1px 
          <h3>SmartRetail Data Pipeline</h3>
          <p>End-to-end ETL pipeline simulating a real-world retail data engineering workflow. Extracts, validates, cleans, and transforms synthetic retail sales data, then loads it into a relational SQLite database with SQL views and analysis queries — built with a modular, production-style project structure.</p>
          <div class="tags"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Faker</span><span>SQLite</span><span>SQL</span></div>
-         <a href="https://github.com/MadyanAlammari/SmartRetail-DataPipeline" target="_blank" class="github-link">
+         <a href="https://github.com/MadyanAlammari/SmartRetail-DataPipeline" target="_blank" rel="noopener noreferrer" class="github-link">
             <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
             View on GitHub
             </a>
@@ -602,7 +642,7 @@ footer img{width:65px;height:65px;object-fit:cover;border-radius:50%;border:1px 
         <h3>Student Outcome Prediction</h3>
         <p>ML classification system processing 7 datasets with 32K+ student records and 10M+ interaction logs. Applied SMOTE, feature engineering, and trained Random Forest (85%) and Logistic Regression (82%) models. Deployed as a real-time Streamlit prediction app with confidence scoring.</p>
         <div class="tags"><span>Scikit-learn</span><span>Random Forest</span><span>SMOTE</span><span>GridSearchCV</span><span>Streamlit</span><span>Python</span></div>
-        <a href="https://github.com/MadyanAlammari/student-outcome-prediction" target="_blank" class="github-link">
+        <a href="https://github.com/MadyanAlammari/student-outcome-prediction" target="_blank" rel="noopener noreferrer" class="github-link">
           <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
           View on GitHub
         </a>
@@ -615,7 +655,7 @@ footer img{width:65px;height:65px;object-fit:cover;border-radius:50%;border:1px 
         <h3>Flight Delay Intelligence</h3>
         <p>Analyzed 5.8M+ flight records to identify delay causes, seasonal trends, airline performance, and airport efficiency. Built interactive Power BI dashboards supporting operational insights and scheduling optimization.</p>
         <div class="tags"><span>Power BI</span><span>Pandas</span><span>Excel</span><span>EDA</span><span>Business Intelligence</span><span>KPI Monitoring</span></div>
-        <a href="https://github.com/MadyanAlammari/flight-delays-analysis" target="_blank" class="github-link">
+        <a href="https://github.com/MadyanAlammari/flight-delays-analysis" target="_blank" rel="noopener noreferrer" class="github-link">
           <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
           View on GitHub
         </a>
@@ -628,7 +668,7 @@ footer img{width:65px;height:65px;object-fit:cover;border-radius:50%;border:1px 
         <h3>University Library Database Design</h3>
         <p>Designed a university library SQL database with 10+ tables, 15+ relationships, ERD modeling, 3NF normalization, and advanced SQL queries using real sample data.</p>
         <div class="tags"><span>Oracle SQL</span><span>Database Design</span><span>ER Diagram</span><span>Normalization</span><span>3NF</span></div>
-        <a href="https://github.com/MadyanAlammari/Library-Database-Design" target="_blank" class="github-link">
+        <a href="https://github.com/MadyanAlammari/Library-Database-Design" target="_blank" rel="noopener noreferrer" class="github-link">
           <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
           View on GitHub
         </a>
@@ -677,7 +717,7 @@ footer img{width:65px;height:65px;object-fit:cover;border-radius:50%;border:1px 
 <section id="certifications" class="reveal">
   <h2 class="section-title">Certificates</h2>
   <div class="projects-grid">
-   
+
     <!-- 1. Advanced AI — KAUST -->
     <div class="project-card">
       <div class="project-content">
@@ -728,7 +768,7 @@ footer img{width:65px;height:65px;object-fit:cover;border-radius:50%;border:1px 
             <span>Saudi Government</span>
             <span>Engineering License</span>
           </div>
-          <a href="https://eservices.saudieng.sa/ar/accreditation/pages/validation.aspx?Membershipid=1255174" target="_blank" class="cert-link">
+          <a href="https://eservices.saudieng.sa/ar/accreditation/pages/validation.aspx?Membershipid=1255174" target="_blank" rel="noopener noreferrer" class="cert-link">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             Verify Membership
           </a>
@@ -748,31 +788,31 @@ footer img{width:65px;height:65px;object-fit:cover;border-radius:50%;border:1px 
         <p>KAUST Academy program covering Python fundamentals as AI prerequisites — powered by University of Michigan via Coursera. Completed all 5 courses with verified certificates.</p>
         <!-- Individual courses with their exact certificate names and verify links -->
         <div class="cert-courses">
-          <a href="https://coursera.org/verify/KCPYLHV11ZNN" target="_blank" class="cert-course-item">
+          <a href="https://coursera.org/verify/KCPYLHV11ZNN" target="_blank" rel="noopener noreferrer" class="cert-course-item">
             <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             Python Basics
           </a>
-          <a href="https://coursera.org/verify/A24IHE4GZO8I" target="_blank" class="cert-course-item">
+          <a href="https://coursera.org/verify/A24IHE4GZO8I" target="_blank" rel="noopener noreferrer" class="cert-course-item">
             <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             Python Functions, Files, and Dictionaries
           </a>
-          <a href="https://coursera.org/verify/P7PBAMO53RFK" target="_blank" class="cert-course-item">
+          <a href="https://coursera.org/verify/P7PBAMO53RFK" target="_blank" rel="noopener noreferrer" class="cert-course-item">
             <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             Python Classes and Inheritance
           </a>
-          <a href="https://coursera.org/verify/UCWT424Y8QJ3" target="_blank" class="cert-course-item">
+          <a href="https://coursera.org/verify/UCWT424Y8QJ3" target="_blank" rel="noopener noreferrer" class="cert-course-item">
             <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             Data Collection and Processing with Python
           </a>
-          <a href="https://coursera.org/verify/9R73FI0139MM" target="_blank" class="cert-course-item">
+          <a href="https://coursera.org/verify/9R73FI0139MM" target="_blank" rel="noopener noreferrer" class="cert-course-item">
             <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             Introduction to Data Science in Python
           </a>
         </div>
          <!-- Specialization certificate -->
-         <a href="https://coursera.org/share/66a5686aac1b290f120c7439a723aee1" target="_blank" class="cert-link"> 
-            <svg viewBox="0 0 24 24"> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/> <polyline points="15 3 21 3 21 9"/> <line x1="10" y1="14" x2="21" y2="3"/> </svg> 
-            View Program Certificate </a> 
+         <a href="https://coursera.org/share/66a5686aac1b290f120c7439a723aee1" target="_blank" rel="noopener noreferrer" class="cert-link">
+            <svg viewBox="0 0 24 24"> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/> <polyline points="15 3 21 3 21 9"/> <line x1="10" y1="14" x2="21" y2="3"/> </svg>
+            View Program Certificate </a>
       </div>
     </div>
 
@@ -788,20 +828,20 @@ footer img{width:65px;height:65px;object-fit:cover;border-radius:50%;border:1px 
         <h3>Power BI Data Analyst — Microsoft Learn</h3>
         <p>Completed 3 full learning paths covering data preparation, DAX in semantic models, and effective report design — core foundation of the Microsoft PL-300 certification path.</p>
         <div class="cert-courses">
-          <a href="https://learn.microsoft.com/api/achievements/share/en-us/MadyanAlammari/H2AYFRA8?sharingId=D2160A8100C0CE7F" target="_blank" class="cert-course-item">
+          <a href="https://learn.microsoft.com/api/achievements/share/en-us/MadyanAlammari/H2AYFRA8?sharingId=D2160A8100C0CE7F" target="_blank" rel="noopener noreferrer" class="cert-course-item">
             <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             Prepare Data for Analysis with Power BI
           </a>
-          <a href="https://learn.microsoft.com/api/achievements/share/en-us/MadyanAlammari/7D4EQ8EZ?sharingId=D2160A8100C0CE7F" target="_blank" class="cert-course-item">
+          <a href="https://learn.microsoft.com/api/achievements/share/en-us/MadyanAlammari/7D4EQ8EZ?sharingId=D2160A8100C0CE7F" target="_blank" rel="noopener noreferrer" class="cert-course-item">
             <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             Use DAX in Semantic Models
           </a>
-          <a href="https://learn.microsoft.com/api/achievements/share/en-us/MadyanAlammari/JH96SJ2T?sharingId=D2160A8100C0CE7F" target="_blank" class="cert-course-item">
+          <a href="https://learn.microsoft.com/api/achievements/share/en-us/MadyanAlammari/JH96SJ2T?sharingId=D2160A8100C0CE7F" target="_blank" rel="noopener noreferrer" class="cert-course-item">
             <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             Design Effective Reports in Power BI
           </a>
         </div>
-        <a href="https://learn.microsoft.com/en-us/users/MadyanAlammari/" target="_blank" class="cert-link">
+        <a href="https://learn.microsoft.com/en-us/users/MadyanAlammari/" target="_blank" rel="noopener noreferrer" class="cert-link">
           <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           View Microsoft Learn Profile
         </a>
@@ -821,21 +861,21 @@ footer img{width:65px;height:65px;object-fit:cover;border-radius:50%;border:1px 
         <p>Specialization covering the full mathematical foundation for ML and Data Science — taught by Luis Serrano via Coursera. Completed all 3 courses with verified certificates.</p>
         <!-- Individual courses with verify links -->
         <div class="cert-courses">
-          <a href="https://coursera.org/verify/STQTWR68YXZG" target="_blank" class="cert-course-item">
+          <a href="https://coursera.org/verify/STQTWR68YXZG" target="_blank" rel="noopener noreferrer" class="cert-course-item">
             <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             Linear Algebra for Machine Learning and Data Science
           </a>
-          <a href="https://coursera.org/verify/FF9PN915J2GG" target="_blank" class="cert-course-item">
+          <a href="https://coursera.org/verify/FF9PN915J2GG" target="_blank" rel="noopener noreferrer" class="cert-course-item">
             <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             Calculus for Machine Learning and Data Science
           </a>
-          <a href="https://coursera.org/verify/RQ5LXCG90CBA" target="_blank" class="cert-course-item">
+          <a href="https://coursera.org/verify/RQ5LXCG90CBA" target="_blank" rel="noopener noreferrer" class="cert-course-item">
             <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             Probability & Statistics for Machine Learning & Data Science
           </a>
         </div>
         <!-- Specialization certificate -->
-        <a href="https://coursera.org/verify/specialization/MMFLLWBA8LHW" target="_blank" class="cert-link">
+        <a href="https://coursera.org/verify/specialization/MMFLLWBA8LHW" target="_blank" rel="noopener noreferrer" class="cert-link">
           <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           View Specialization Certificate
         </a>
@@ -904,11 +944,11 @@ footer img{width:65px;height:65px;object-fit:cover;border-radius:50%;border:1px 
         <h3>Email</h3>
         <p>Madyan3172001@gmail.com <span class="arrow">→</span></p>
       </a>
-      <a href="https://linkedin.com/in/madyan-alammari-73852a170" target="_blank" class="contact-card">
+      <a href="https://www.linkedin.com/in/madyan-alammari/" target="_blank" rel="noopener noreferrer" class="contact-card">
         <h3>LinkedIn</h3>
         <p>Madyan Alammari <span class="arrow">→</span></p>
       </a>
-      <a href="https://github.com/MadyanAlammari" target="_blank" class="contact-card">
+      <a href="https://github.com/MadyanAlammari" target="_blank" rel="noopener noreferrer" class="contact-card">
         <h3>GitHub</h3>
         <p>MadyanAlammari <span class="arrow">→</span></p>
       </a>
@@ -929,163 +969,6 @@ footer img{width:65px;height:65px;object-fit:cover;border-radius:50%;border:1px 
   <div>© 2026 Madyan Alammari — AI & Data Portfolio</div>
 </footer>
 
-<script>
-/* ============================================================
-   PRELOADER
-   ============================================================ */
-window.onload = () => {
-  setTimeout(() => document.querySelector('.loader').classList.add('hide'), 2300);
-};
-
-/* ============================================================
-   CUSTOM CURSOR
-   ============================================================ */
-const cursor = document.querySelector('.cursor');
-const cursor2 = document.querySelector('.cursor2');
-document.addEventListener('mousemove', e => {
-  cursor.style.left = e.clientX + 'px';
-  cursor.style.top = e.clientY + 'px';
-  cursor2.style.left = e.clientX + 'px';
-  cursor2.style.top = e.clientY + 'px';
-});
-
-/* ============================================================
-   SCROLL PROGRESS BAR
-   ============================================================ */
-const progressBar = document.getElementById('progressBar');
-window.addEventListener('scroll', () => {
-  const scrollTop = window.scrollY;
-  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-  progressBar.style.width = pct + '%';
-});
-
-/* ============================================================
-   DARK / LIGHT MODE TOGGLE
-   ============================================================ */
-const themeToggle = document.getElementById('themeToggle');
-const themeIcon = document.getElementById('themeIcon');
-const html = document.documentElement;
-if (localStorage.getItem('theme') === 'light') {
-  html.classList.add('light');
-  themeIcon.textContent = '☀️';
-}
-themeToggle.addEventListener('click', () => {
-  html.classList.toggle('light');
-  const isLight = html.classList.contains('light');
-  themeIcon.textContent = isLight ? '☀️' : '🌙';
-  localStorage.setItem('theme', isLight ? 'light' : 'dark');
-});
-
-/* ============================================================
-   HAMBURGER MENU
-   ============================================================ */
-const hamburger = document.getElementById('hamburger');
-const mobileMenu = document.getElementById('mobileMenu');
-hamburger.addEventListener('click', () => {
-  hamburger.classList.toggle('open');
-  mobileMenu.classList.toggle('open');
-});
-mobileMenu.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    hamburger.classList.remove('open');
-    mobileMenu.classList.remove('open');
-  });
-});
-
-/* ============================================================
-   ACTIVE NAV LINK
-   ============================================================ */
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('#navLinks a, #mobileMenu a');
-const sectionObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      const id = entry.target.getAttribute('id');
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === '#' + id) link.classList.add('active');
-      });
-    }
-  });
-}, { threshold: 0.05, rootMargin: '0px 0px -10% 0px' });
-sections.forEach(s => sectionObserver.observe(s));
-
-/* ============================================================
-   TYPING ANIMATION
-   ============================================================ */
-const roles = ['AI & Data Analyst','Machine Learning Engineer','Data Scientist','Business Intelligence Dev'];
-let roleIndex = 0, charIndex = 0, isDeleting = false;
-const typingEl = document.getElementById('typingText');
-function typeRole() {
-  const current = roles[roleIndex];
-  if (!isDeleting) {
-    typingEl.textContent = current.slice(0, charIndex + 1);
-    charIndex++;
-    if (charIndex === current.length) {
-      setTimeout(() => { isDeleting = true; typeRole(); }, 1800);
-      return;
-    }
-  } else {
-    typingEl.textContent = current.slice(0, charIndex - 1);
-    charIndex--;
-    if (charIndex === 0) {
-      isDeleting = false;
-      roleIndex = (roleIndex + 1) % roles.length;
-    }
-  }
-  setTimeout(typeRole, isDeleting ? 45 : 80);
-}
-typeRole();
-
-/* ============================================================
-   SCROLL REVEAL
-   ============================================================ */
-const reveals = document.querySelectorAll('.reveal');
-const checkReveal = () => {
-  reveals.forEach(r => {
-    if (r.getBoundingClientRect().top < window.innerHeight - 100) r.classList.add('active');
-  });
-};
-window.addEventListener('scroll', checkReveal);
-checkReveal();
-
-/* ============================================================
-   BACK TO TOP
-   ============================================================ */
-const btn = document.getElementById('backToTop');
-window.addEventListener('scroll', () => {
-  btn.classList.toggle('visible', window.scrollY > 400);
-});
-
-/* ============================================================
-   CANVAS CONSTELLATION
-   ============================================================ */
-const canvas = document.getElementById('bg');
-const ctx = canvas.getContext('2d');
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
-let particles = [];
-for (let i = 0; i < 90; i++) {
-  particles.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, vx:(Math.random()-.5)*1, vy:(Math.random()-.5)*1 });
-}
-function animate() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  particles.forEach(p => {
-    p.x += p.vx; p.y += p.vy;
-    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-    ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI*2);
-    ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fill();
-    particles.forEach(p2 => {
-      let dx = p.x-p2.x, dy = p.y-p2.y, dist = Math.sqrt(dx*dx+dy*dy);
-      if (dist < 120) { ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(p2.x,p2.y); ctx.strokeStyle='rgba(255,255,255,.06)'; ctx.stroke(); }
-    });
-  });
-  requestAnimationFrame(animate);
-}
-animate();
-</script>
+<script src="site.js" defer></script>
 </body>
 </html>
