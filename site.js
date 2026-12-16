@@ -51,24 +51,47 @@ function updateScroll() {
   const height = document.documentElement.scrollHeight - innerHeight;
   progressBar.style.width = (height > 0 ? Math.min(100, Math.max(0, scrollY / height * 100)) : 0) + '%';
   topButton.classList.toggle('visible', scrollY > 400);
+  updateActiveSection();
 }
 function scheduleScroll() {
   if (!scrollFrame && !document.hidden) scrollFrame = requestAnimationFrame(updateScroll);
 }
 addEventListener('scroll', scheduleScroll, {passive: true});
 topButton.addEventListener('click', () => scrollTo({top: 0, behavior: motion.matches ? 'instant' : 'smooth'}));
-updateScroll();
 
 const sections = document.querySelectorAll('section[id]');
 const navLinks = document.querySelectorAll('#navLinks a, #mobileMenu a');
-if ('IntersectionObserver' in window) {
-  const sectionObserver = new IntersectionObserver(entries => {
-    const visible = entries.filter(e => e.isIntersecting).sort((a,b) => b.intersectionRatio - a.intersectionRatio);
-    if (!visible.length) return;
-    navLinks.forEach(a => a.classList.toggle('active', a.hash === '#' + visible[0].target.id));
-  }, {threshold: [0, 0.05, 0.25], rootMargin: '0px 0px -10% 0px'});
-  sections.forEach(s => sectionObserver.observe(s));
+let pendingSection = '', settleTimer = 0;
+function updateActiveSection() {
+  // Derive the active item from all sections, not only the observer's latest entries.
+  const probe = document.querySelector('nav').getBoundingClientRect().bottom + 45;
+  let current = '';
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top <= probe) current = section.id;
+  }
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1]?.id || '';
+  current = pendingSection || current;
+  navLinks.forEach(a => {
+    const active = a.hash === '#' + current;
+    a.classList.toggle('active', active);
+    if (active) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+  });
 }
+function finishNavigation() { clearTimeout(settleTimer); pendingSection = ''; scheduleScroll(); }
+navLinks.forEach(a => a.addEventListener('click', () => {
+  pendingSection = a.hash.slice(1); updateActiveSection();
+  clearTimeout(settleTimer); settleTimer = setTimeout(finishNavigation, 1500);
+}));
+addEventListener('scroll', () => {
+  if (pendingSection) { clearTimeout(settleTimer); settleTimer = setTimeout(finishNavigation, 160); }
+}, {passive:true});
+addEventListener('scrollend', finishNavigation);
+addEventListener('wheel', finishNavigation, {passive:true});
+addEventListener('touchstart', finishNavigation, {passive:true});
+document.addEventListener('keydown', e => {
+  if (['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key)) finishNavigation();
+});
+if (document.fonts) document.fonts.ready.then(scheduleScroll);
 
 const reveals = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window && !motion.matches) {
