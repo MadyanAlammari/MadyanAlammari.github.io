@@ -442,6 +442,10 @@ nav ul a{display:block;white-space:nowrap;border:1px solid transparent;}
   html.reveal-ready .reveal:not(.active){opacity:1;transform:none;}
   .typing-cursor{display:none;}
 }
+
+/* Keep paired project links aligned with a consistent, touch-friendly gap. */
+.project-actions{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:auto;padding-top:4px;}
+.project-actions .cert-link,.project-actions .github-link{margin-top:0;min-height:44px;}
 </style>
 <noscript><style>.loader{display:none!important;}</style></noscript>
 </head>
@@ -627,24 +631,55 @@ nav ul a{display:block;white-space:nowrap;border:1px solid transparent;}
   <h2 class="section-title">Projects</h2>
   <div class="projects-grid">
 
-    <div class="project-card">
+<div class="project-card">
       <div class="project-content">
         <h1>🧾</h1>
         <h3>AuditAI — AI-Powered External Auditor</h3>
         <p>Three-person KAU capstone project. I implemented the Python backend, OCR/pdfplumber extraction, reconciliation logic, and tests. The academic evaluation reported 423 matches among 438 invoices (96.6%). Explore the original interface with fictional records and a simulated demo login.</p>
         <div class="tags"><span>Python</span><span>Pandas</span><span>OCR</span><span>OpenCV</span><span>pdfplumber</span><span>Supabase</span><span>Risk Scoring</span></div>
-        <a href="https://github.com/MadyanAlammari/AuditAI-AI-Powered-External-Auditor" target="_blank" rel="noopener noreferrer" class="github-link">
+        <div class="project-actions">
+          <a href="https://github.com/MadyanAlammari/AuditAI-AI-Powered-External-Auditor" target="_blank" rel="noopener noreferrer" class="github-link">
           <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
           View on GitHub
         </a>
-        <a href="https://madyanalammari.github.io/demos/auditai/" target="_blank" rel="noopener noreferrer" class="cert-link" style="margin-top:10px" aria-label="Try the AuditAI live demo">
+          <a href="https://madyanalammari.github.io/demos/auditai/" target="_blank" rel="noopener noreferrer" class="cert-link" aria-label="Try the AuditAI live demo">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           Live Demo — AuditAI
         </a>
+        </div>
       </div>
     </div>
 
-     <div class="project-card">
+    <div class="project-card">
+      <div class="project-content">
+        <h1>🚗</h1>
+        <h3>Saudi Used-Car Price Prediction</h3>
+        <p>Analyzed over 8,000 Saudi used-car advertisements and built an interactive price estimator. Tested on more than 1,000 unseen listings, with an average difference of about SAR 16,000 from the advertised price. Explore the live demo using historical 2021 data.</p>
+        <div class="tags"><span>Python</span><span>PyTorch</span><span>Regression</span><span>Data Cleaning</span><span>Streamlit</span></div>
+        <div class="project-actions">
+          <a href="https://github.com/MadyanAlammari/saudi-used-car-price-prediction" target="_blank" rel="noopener noreferrer" class="github-link"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg> View on GitHub</a>
+          <a href="https://madyanalammari.github.io/demos/saudi-car-prices/" target="_blank" rel="noopener noreferrer" class="cert-link" aria-label="Try the Saudi car price prediction demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Try Price Prediction</a>
+        </div>
+      </div>
+    </div>
+
+<div class="project-card">
+      <div class="project-content">
+        <h1>🎓</h1>
+        <h3>Student Outcome Prediction</h3>
+        <p>Python classification and Streamlit project using OULAD. Achieved 87.8% accuracy / 85.2% balanced accuracy on 3,873 held-out enrollments at course day 180, with no students shared between training and test sets. Five-fold student-grouped validation: 87.6%. This is a later-course prediction, not a day-60 early warning.</p>
+        <div class="tags"><span>Scikit-learn</span><span>CatBoost</span><span>5-Fold CV</span><span>Student-grouped</span><span>Streamlit</span><span>Python</span></div>
+        <div class="project-actions">
+          <a href="https://github.com/MadyanAlammari/student-outcome-prediction" target="_blank" rel="noopener noreferrer" class="github-link">
+          <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          View on GitHub
+        </a>
+          <a href="https://madyanalammari.github.io/demos/student-prediction/" target="_blank" rel="noopener noreferrer" class="cert-link">Try Prediction App</a>
+        </div>
+      </div>
+    </div>
+
+<div class="project-card">
       <div class="project-content">
          <h1>🛒</h1>
          <h3>SmartRetail Data Pipeline</h3>
@@ -657,21 +692,7 @@ nav ul a{display:block;white-space:nowrap;border:1px solid transparent;}
          </div>
       </div>
 
-    <div class="project-card">
-      <div class="project-content">
-        <h1>🎓</h1>
-        <h3>Student Outcome Prediction</h3>
-        <p>Python classification and Streamlit project using OULAD. Achieved 87.8% accuracy / 85.2% balanced accuracy on 3,873 held-out enrollments at course day 180, with no students shared between training and test sets. Five-fold student-grouped validation: 87.6%. This is a later-course prediction, not a day-60 early warning.</p>
-        <div class="tags"><span>Scikit-learn</span><span>CatBoost</span><span>5-Fold CV</span><span>Student-grouped</span><span>Streamlit</span><span>Python</span></div>
-        <a href="https://madyanalammari.github.io/demos/student-prediction/" target="_blank" rel="noopener noreferrer" class="cert-link">Try Prediction App</a>
-        <a href="https://github.com/MadyanAlammari/student-outcome-prediction" target="_blank" rel="noopener noreferrer" class="github-link">
-          <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-          View on GitHub
-        </a>
-      </div>
-    </div>
-
-    <div class="project-card">
+<div class="project-card">
       <div class="project-content">
         <h1>✈️</h1>
         <h3>Flight Delay Intelligence</h3>
@@ -685,7 +706,7 @@ nav ul a{display:block;white-space:nowrap;border:1px solid transparent;}
       </div>
     </div>
 
-    <div class="project-card">
+<div class="project-card">
       <div class="project-content">
         <h1>📚</h1>
         <h3>University Library Database Design</h3>

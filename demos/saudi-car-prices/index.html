@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050816">
+  <title>Saudi Car Price Prediction | Madyan Alammari</title>
+  <meta name="description" content="Explore a neural-network estimate of historical Saudi used-car advertised prices. Tested on more than 1,000 unseen listings with an average error of about SAR 16,000.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar"><a href="https://madyanalammari.github.io/">← Madyan Alammari · Portfolio</a><a id="repository-link" href="https://github.com/MadyanAlammari/saudi-used-car-price-prediction" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></header>
+  <main>
+    <section class="hero">
+      <span class="eyebrow">NEURAL REGRESSION · SAUDI ARABIA</span>
+      <h1>What could this car<br><span>have been advertised for?</span></h1>
+      <p>Choose the specifications and explore an estimate from historical Saudi used-car advertisements.</p>
+      <div class="notice">Historical 2021 data. This is a portfolio demonstration, not a current-market valuation or a verified selling price.</div>
+    </section>
+    <section class="workspace" aria-label="Car price estimator">
+      <div class="panel">
+        <div class="panel-heading"><h2>Vehicle specifications</h2><span>All fields required</span></div>
+        <p id="loading" role="status">Loading the evaluated model…</p>
+        <form id="car-form" novalidate hidden>
+          <div id="fields" class="fields"></div>
+          <div id="form-error" class="error" role="alert" hidden></div>
+          <div class="actions">
+            <button class="cert-link primary" type="submit">Estimate price <span aria-hidden="true">↗</span></button>
+            <button class="cert-link secondary" id="reset" type="button">Reset example</button>
+          </div>
+        </form>
+      </div>
+      <aside class="panel result-panel" aria-label="Prediction result">
+        <span class="eyebrow">HISTORICAL ADVERTISED PRICE</span>
+        <div id="empty-result"><h2>Your estimate<br>appears here.</h2><p>Enter the specifications, then select Estimate price.</p></div>
+        <div id="result" aria-live="polite" hidden><p class="result-label">Estimated advertised price</p><p id="price" class="price"></p><p id="vehicle-summary"></p><p class="result-note">An estimate, not an appraisal. Individual errors can be substantially larger than the average below.</p></div>
+        <div class="metrics"><div><strong id="mae">—</strong><span>Average absolute test error</span></div><div><strong id="test-size">—</strong><span>Unseen ads used for testing</span></div></div>
+        <p class="privacy">Predictions run on your device. Specifications entered here are not sent to a server.</p>
+      </aside>
+    </section>
+    <details class="panel coverage"><summary>Coverage, evaluation and limitations</summary><div id="coverage"></div><p>Mileage is interpreted as kilometres by project assumption; the original files do not explicitly state the unit. Supported individual ranges do not guarantee that every combination is familiar to the model. Rare makes and luxury vehicles may have large errors.</p><p>Five group-disjoint development folds were used for model comparison; final testing used 1,113 reserved advertisements. The demo uses the original exported network and preprocessing, not the later improvement experiments.</p><a class="text-link" href="https://www.kaggle.com/datasets/turkibintalib/saudi-arabia-used-cars-dataset" target="_blank" rel="noopener noreferrer">Original dataset ↗</a></details>
+    <footer>Built by Madyan Alammari · Python / PyTorch model · Browser inference</footer>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
